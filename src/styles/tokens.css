@@ -8,12 +8,14 @@
  * Breakpoints (custom properties cannot be used inside @media, so the values
  * are repeated literally in component styles; this table is the reference):
  *
+ * The values are the spec sheet's breakpoints, used as min-widths.
+ *
  *   name     min-width        design frame   layout
  *   -------  ---------------  -------------  --------------------------------
  *   (base)   0                376px          single column, collapsed menu
- *   md       48rem (768px)    834px          two columns, horizontal nav
- *   lg       64rem (1024px)   1080px         centred container, wider columns
- *   xl       80rem (1280px)   1358px         1280px max-width container
+ *   md       834px            834px          two columns, horizontal nav
+ *   lg       1080px           1080px         centred container, wider columns
+ *   xl       1358px           1358px         1280px max-width container
  */
 
 :root {
@@ -82,7 +84,7 @@
   --line-height-display: 1; /* display sizes above mobile set solid */
 
   --letter-spacing-tight: -0.025em;
-  --letter-spacing-wide: 0.025em;
+  --letter-spacing-badge: 2.5px;
 
   /* ---- Spacing (4px base) ------------------------------------------------ */
   --space-1: 0.25rem; /* 4px */
@@ -123,7 +125,7 @@
   --z-drawer: 50;
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 834px) {
   :root {
     --container-padding-inline: 2.4375rem; /* 39px */
   }

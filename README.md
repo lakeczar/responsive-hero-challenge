@@ -10,7 +10,7 @@ built from a Figma design across four breakpoints (376, 834, 1080 and 1358 px).
 - **Vite + React + TypeScript** (strict)
 - **CSS Modules** with design tokens as CSS custom properties, no UI library
 - **Vitest + React Testing Library** for component tests
-- **oxlint + Prettier** for linting and formatting
+- **ESLint + Prettier** for linting and formatting
 - **GitHub Actions** for CI
 
 ## Getting started
@@ -31,7 +31,7 @@ npm run dev        # http://127.0.0.1:5317
 | `npm run preview`      | Serve the production build locally |
 | `npm test`             | Run the test suite once            |
 | `npm run test:watch`   | Run tests in watch mode            |
-| `npm run lint`         | Lint with oxlint                   |
+| `npm run lint`         | Lint with ESLint                   |
 | `npm run typecheck`    | Typecheck without emitting         |
 | `npm run format`       | Format with Prettier               |
 | `npm run format:check` | Check formatting without writing   |
