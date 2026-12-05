@@ -17,35 +17,37 @@ export function Navbar() {
 
   return (
     <header>
-      <Container className={styles.bar}>
-        <nav aria-label="Main" className={styles.nav}>
-          <a href="#top" aria-label="Home" className={styles.logoLink}>
-            <Logo className={styles.logo} />
-          </a>
-          <ul className={styles.links}>
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href}>{link.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+      <Container>
+        <div className={styles.bar}>
+          <nav aria-label="Main" className={styles.nav}>
+            <a href="#top" aria-label="Home" className={styles.logoLink}>
+              <Logo className={styles.logo} />
+            </a>
+            <ul className={styles.links}>
+              {NAV_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href}>{link.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-        <div className={styles.actions}>
-          <Link href={LOGIN_HREF}>Log in</Link>
-          <ButtonLink variant="neutral" size="md" href={TRIAL_HREF}>
-            Start free trial
-          </ButtonLink>
+          <div className={styles.actions}>
+            <Link href={LOGIN_HREF}>Log in</Link>
+            <ButtonLink variant="neutral" size="md" href={TRIAL_HREF}>
+              Start free trial
+            </ButtonLink>
+          </div>
+
+          <IconButton
+            className={styles.menuTrigger}
+            label="Open main menu"
+            icon={<MenuIcon />}
+            aria-haspopup="dialog"
+            aria-expanded={isMenuOpen}
+            onClick={() => setIsMenuOpen(true)}
+          />
         </div>
-
-        <IconButton
-          className={styles.menuTrigger}
-          label="Open main menu"
-          icon={<MenuIcon />}
-          aria-haspopup="dialog"
-          aria-expanded={isMenuOpen}
-          onClick={() => setIsMenuOpen(true)}
-        />
       </Container>
 
       <MobileMenu open={isMenuOpen} onClose={closeMenu} links={NAV_LINKS} />

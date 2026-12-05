@@ -9,7 +9,7 @@
 }
 
 .help {
-  margin-top: var(--space-3);
+  margin-top: var(--space-4);
   color: var(--color-text-body);
 }
 
@@ -32,9 +32,5 @@
   .submit {
     flex: none;
     width: var(--submit-width);
-  }
-
-  .help {
-    margin-top: var(--space-4);
   }
 }

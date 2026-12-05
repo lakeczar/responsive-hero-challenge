@@ -1,17 +1,22 @@
 /*
+ * Spacing follows the spec sheet at every width: 32px above the section,
+ * 24px callout to heading, 20px heading to body, 48px body to form.
+ *
  * Mobile (base): one column with 16px side margins; the illustration follows
- * the content and its lower 64px runs off the bottom of the section.
+ * the content, scales with the column and runs 64px off the bottom of the
+ * section.
  *
  * Tablet and up: two equal columns with a 32px gutter and 32px side padding
- * inside the 1280px container. That yields the spec's 492px columns at 1080px
- * and 592px columns at 1358px. The illustration keeps its 624px height, is
- * centred on the row and overflows to the right, where the section clips it.
+ * inside the container. That yields the spec's 492px columns at 1080px and
+ * 592px columns at 1358px, with the content offset 96px from the top. The
+ * illustration keeps its 624px height, is centred on the row and is clipped
+ * by its container, which runs to the container's right edge.
  */
 .hero {
   /* flow-root keeps the illustration's negative bottom margin inside the
      section, so it shortens the section and the overflow is clipped. */
   display: flow-root;
-  padding-top: var(--space-10);
+  padding-top: var(--space-8);
   overflow: clip;
 }
 
@@ -20,20 +25,21 @@
 }
 
 .heading {
-  margin-top: var(--space-4);
+  margin-top: var(--space-6);
 }
 
 .lead {
-  margin-top: var(--space-3);
+  margin-top: var(--space-5);
 }
 
 .form {
-  margin-top: var(--space-10);
+  margin-top: var(--space-12);
 }
 
 .media {
   margin-top: var(--space-12);
   margin-bottom: calc(-1 * var(--space-16));
+  overflow: clip;
 }
 
 .illustration {
@@ -45,7 +51,7 @@
 
 @media (min-width: 834px) {
   .hero {
-    padding-block: var(--space-8) var(--space-14);
+    padding-bottom: var(--space-14);
   }
 
   .grid {
@@ -62,21 +68,12 @@
     padding-block: var(--space-24);
   }
 
-  .heading {
-    margin-top: var(--space-6);
-  }
-
-  .lead {
-    margin-top: var(--space-5);
-  }
-
-  .form {
-    margin-top: var(--space-12);
-  }
-
+  /* Extends through the right padding so the artwork reaches the
+     container's edge before it is clipped. */
   .media {
     position: relative;
     margin-block: 0;
+    margin-right: calc(-1 * var(--gutter));
   }
 
   .illustration {
