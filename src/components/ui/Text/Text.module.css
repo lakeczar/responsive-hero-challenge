@@ -1,0 +1,34 @@
+.text {
+  font-weight: var(--font-weight-regular);
+}
+
+/* Hero supporting copy: 16/24 on mobile, growing to 24/28 on desktop. */
+.lead {
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-md);
+}
+
+.body {
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-md);
+}
+
+.small {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+}
+
+.overline {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-xs);
+  letter-spacing: var(--letter-spacing-badge);
+  text-transform: uppercase;
+}
+
+@media (min-width: 1358px) {
+  .lead {
+    font-size: var(--font-size-xl);
+    line-height: var(--line-height-xl);
+  }
+}

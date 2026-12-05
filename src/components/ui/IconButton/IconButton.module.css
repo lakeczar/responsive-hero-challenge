@@ -1,0 +1,46 @@
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--tap-target-min);
+  height: var(--tap-target-min);
+  border-radius: var(--radius-md);
+  color: var(--color-gray-400);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    color var(--duration-fast) var(--easing-standard);
+}
+
+/* The ring is drawn inside the button, as in the design. */
+.iconButton:focus-visible {
+  outline-offset: -2px;
+}
+
+.onDark {
+  background-color: var(--color-gray-900);
+}
+
+.onDark:focus-visible {
+  outline-color: var(--color-white);
+}
+
+.onSurface {
+  background-color: var(--color-white);
+}
+
+.onSurface:focus-visible {
+  outline-color: var(--color-focus-ring-on-surface);
+}
+
+@media (hover: hover) {
+  .onDark:hover {
+    background-color: var(--color-gray-800);
+  }
+
+  .onSurface:hover {
+    background-color: var(--color-gray-100);
+    color: var(--color-gray-500);
+  }
+}

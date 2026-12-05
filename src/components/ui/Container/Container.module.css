@@ -1,0 +1,7 @@
+/* Caps content at the design's maximum width and centres it, leaving
+   negative space on either side of wider viewports. */
+.container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-inline: auto;
+}
