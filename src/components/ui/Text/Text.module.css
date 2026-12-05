@@ -2,7 +2,8 @@
   font-weight: var(--font-weight-regular);
 }
 
-/* Hero supporting copy: 16/24 on mobile, growing to 24/28 on desktop. */
+/* Hero supporting copy: 16/24 on mobile, then 18, 20 and 24px over a 28px
+   line height at the tablet, laptop and desktop breakpoints. */
 .lead {
   font-size: var(--font-size-md);
   line-height: var(--line-height-md);
@@ -26,9 +27,21 @@
   text-transform: uppercase;
 }
 
-@media (min-width: 1358px) {
+@media (min-width: 834px) {
+  .lead {
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-lg);
+  }
+}
+
+@media (min-width: 1080px) {
   .lead {
     font-size: var(--font-size-xl);
-    line-height: var(--line-height-xl);
+  }
+}
+
+@media (min-width: 1358px) {
+  .lead {
+    font-size: var(--font-size-2xl);
   }
 }

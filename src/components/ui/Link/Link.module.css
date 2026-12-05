@@ -21,9 +21,9 @@
   font-weight: var(--font-weight-regular);
 }
 
-/* Accent-coloured link on a white surface. */
-.accent {
-  color: var(--color-indigo-600);
+/* Emphasised link on a white surface. */
+.surface {
+  color: var(--color-gray-900);
   font-weight: var(--font-weight-medium);
 }
 
@@ -37,7 +37,7 @@
 }
 
 .menu:focus-visible,
-.accent:focus-visible {
+.surface:focus-visible {
   outline-color: var(--color-focus-ring-on-surface);
 }
 
@@ -51,10 +51,7 @@
     color: var(--color-gray-900);
   }
 
-  .accent:hover {
-    color: var(--color-indigo-500);
-  }
-
+  .surface:hover,
   .inline:hover {
     text-decoration: underline;
   }
