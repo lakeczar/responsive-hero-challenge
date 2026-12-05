@@ -13,7 +13,7 @@ type SignupFormProps = {
 
 export function SignupForm({ className }: SignupFormProps) {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    // Submission is wired to the GraphQL mutation in the next milestone.
+    // No backend call yet; prevent the browser's default page reload.
     event.preventDefault()
   }
 

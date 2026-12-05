@@ -3,8 +3,6 @@
 A mobile-first React implementation of a responsive navigation header and hero section,
 built from a Figma design across four breakpoints (376, 834, 1080 and 1358 px).
 
-> Work in progress. This README grows with each milestone.
-
 ## Stack
 
 - **Vite + React + TypeScript** (strict)
