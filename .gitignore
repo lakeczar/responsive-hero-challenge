@@ -25,6 +25,3 @@ dist-ssr
 
 # Test output
 coverage
-
-# Local design reference material (Figma exports, spec captures)
-.design-reference

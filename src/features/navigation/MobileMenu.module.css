@@ -1,0 +1,116 @@
+/*
+ * The menu is a native modal <dialog>. The browser supplies the focus trap,
+ * Escape to close, focus return and an inert page behind it; this file only
+ * styles it and animates it in and out.
+ *
+ * Open:  slides down from -408px and fades in over 500ms, ease-in-out.
+ * Close: slides up and fades out over 300ms, ease-in-out.
+ * The overlay (::backdrop) fades with the same timings.
+ */
+.dialog {
+  position: fixed;
+  inset: 0 0 auto;
+  width: 100%;
+  max-width: none;
+  max-height: 100dvh;
+  margin: 0;
+  padding: var(--space-2);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overflow-y: auto;
+
+  /* Closed state, which is also what the close animation ends on. */
+  opacity: 0;
+  transform: translateY(calc(-1 * var(--menu-slide-distance)));
+  transition:
+    opacity var(--duration-menu-close) var(--easing-standard),
+    transform var(--duration-menu-close) var(--easing-standard),
+    /* Keep the dialog rendered, and in the top layer, until the exit ends. */ display
+      var(--duration-menu-close) allow-discrete,
+    overlay var(--duration-menu-close) allow-discrete;
+}
+
+.dialog[open] {
+  opacity: 1;
+  transform: translateY(0);
+  transition-duration: var(--duration-menu-open);
+}
+
+/* Where the open animation starts from on the frame the dialog appears. */
+@starting-style {
+  .dialog[open] {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--menu-slide-distance)));
+  }
+}
+
+.dialog::backdrop {
+  background-color: var(--color-bg-overlay);
+  opacity: 0;
+  transition:
+    opacity var(--duration-menu-close) var(--easing-standard),
+    display var(--duration-menu-close) allow-discrete,
+    overlay var(--duration-menu-close) allow-discrete;
+}
+
+.dialog[open]::backdrop {
+  opacity: 1;
+  transition-duration: var(--duration-menu-open);
+}
+
+@starting-style {
+  .dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* A modal dialog does not stop the page behind it from scrolling. */
+:global(html):has(.dialog[open]) {
+  overflow: hidden;
+}
+
+.panel {
+  padding-bottom: var(--space-6);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-surface);
+  box-shadow: var(--shadow-md);
+}
+
+/* 16px above the 40px close button: the spec's 56px header. */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5) 0;
+}
+
+.logo {
+  width: 35px;
+  height: 32px;
+  color: var(--color-indigo-600);
+}
+
+/* Pulls the 40px button's icon into line with the content edge. */
+.close {
+  margin-right: calc(-1 * var(--space-2));
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-5) var(--space-2) 0;
+}
+
+.cta,
+.login {
+  margin-top: var(--space-6);
+  padding-inline: var(--space-5);
+}
+
+.login {
+  color: var(--color-gray-500);
+  font-weight: var(--font-weight-medium);
+  text-align: center;
+}

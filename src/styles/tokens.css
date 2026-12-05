@@ -42,7 +42,7 @@
   /* ---- Tier 2: semantic colour ------------------------------------------ */
   --color-bg-page: var(--color-gray-900);
   --color-bg-surface: var(--color-white);
-  --color-bg-overlay: rgb(75 85 99 / 0.75);
+  --color-bg-overlay: rgb(107 114 128 / 0.75); /* gray-500 at 75% */
 
   --color-text-heading: var(--color-white);
   --color-text-accent: var(--color-indigo-400);
@@ -75,7 +75,9 @@
   --font-size-xs: 0.75rem; /* 12px */
   --font-size-sm: 0.875rem; /* 14px */
   --font-size-md: 1rem; /* 16px */
-  --font-size-xl: 1.5rem; /* 24px */
+  --font-size-lg: 1.125rem; /* 18px */
+  --font-size-xl: 1.25rem; /* 20px */
+  --font-size-2xl: 1.5rem; /* 24px */
   --font-size-display-sm: 2.25rem; /* 36px, mobile */
   --font-size-display-md: 3rem; /* 48px, tablet */
   --font-size-display-lg: 3.75rem; /* 60px, laptop */
@@ -84,7 +86,7 @@
   --line-height-xs: 1.25rem; /* 20px */
   --line-height-sm: 1.25rem; /* 20px */
   --line-height-md: 1.5rem; /* 24px */
-  --line-height-xl: 1.75rem; /* 28px */
+  --line-height-lg: 1.75rem; /* 28px, shared by the 18, 20 and 24px sizes */
   --line-height-display-sm: 2.5rem; /* 40px */
   --line-height-display: 1; /* display sizes above mobile set solid */
 
@@ -99,7 +101,10 @@
   --space-5: 1.25rem; /* 20px */
   --space-6: 1.5rem; /* 24px */
   --space-8: 2rem; /* 32px */
+  --space-10: 2.5rem; /* 40px */
   --space-12: 3rem; /* 48px */
+  --space-14: 3.5rem; /* 56px */
+  --space-16: 4rem; /* 64px */
   --space-24: 6rem; /* 96px */
 
   /* ---- Shape ------------------------------------------------------------- */
@@ -108,13 +113,20 @@
   --radius-badge: 10px;
   --radius-pill: 14px;
 
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.1);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05), 0 1px 3px rgb(0 0 0 / 0.1);
   --shadow-md:
     0 0 0 1px rgb(0 0 0 / 0.05), 0 2px 4px -1px rgb(0 0 0 / 0.06),
     0 4px 6px -1px rgb(0 0 0 / 0.1);
 
   /* ---- Layout ------------------------------------------------------------ */
-  --container-max-width: 80rem; /* 1280px */
+  --container-max-width: 1280px;
+  --container-padding-inline: 39px; /* applies from the desktop breakpoint */
+  --gutter: var(--space-8); /* 32px between and beside the hero columns */
+  --illustration-width: 625px;
+  --illustration-height: 624px;
+  --form-max-width: 576px;
+  --submit-width: 139px;
+  --menu-slide-distance: 408px;
   --control-height: 3rem; /* 48px inputs and buttons */
   --control-height-sm: 2.625rem; /* 42px nav button */
   --tap-target-min: 2.5rem; /* 40px icon buttons */
@@ -126,6 +138,5 @@
   --easing-standard: ease-in-out;
 
   /* ---- Layering ---------------------------------------------------------- */
-  --z-overlay: 40;
-  --z-drawer: 50;
+  --z-content: 1;
 }

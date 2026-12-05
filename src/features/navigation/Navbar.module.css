@@ -1,0 +1,59 @@
+/* Mobile: 24px above a 40px row (64px total). From the tablet breakpoint the
+   row holds the 42px nav button, giving the spec's 66px total height. */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-6) var(--space-4) 0;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+}
+
+.logoLink {
+  display: block;
+  border-radius: var(--radius-md);
+  color: var(--color-indigo-500);
+}
+
+.logo {
+  width: 35px;
+  height: 32px;
+}
+
+.links,
+.actions {
+  display: none;
+}
+
+@media (min-width: 834px) {
+  /* Top-aligned: the 40px logo and the 42px button both start at 24px. */
+  .bar {
+    align-items: flex-start;
+    padding-inline: var(--space-6);
+  }
+
+  .logo {
+    width: 43.75px;
+    height: 40px;
+  }
+
+  .links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    margin-left: var(--space-10);
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+  }
+
+  .menuTrigger {
+    display: none;
+  }
+}

@@ -1,0 +1,89 @@
+/*
+ * Spacing follows the spec sheet at every width: 32px above the section,
+ * 24px callout to heading, 20px heading to body, 48px body to form.
+ *
+ * Mobile (base): one column with 16px side margins; the illustration follows
+ * the content, scales with the column and runs 64px off the bottom of the
+ * section.
+ *
+ * Tablet and up: two equal columns with a 32px gutter and 32px side padding
+ * inside the container. That yields the spec's 492px columns at 1080px and
+ * 592px columns at 1358px, with the content offset 96px from the top. The
+ * illustration keeps its 624px height, is centred on the row and is clipped
+ * by its container, which runs to the container's right edge.
+ */
+.hero {
+  /* flow-root keeps the illustration's negative bottom margin inside the
+     section, so it shortens the section and the overflow is clipped. */
+  display: flow-root;
+  padding-top: var(--space-8);
+  overflow: clip;
+}
+
+.grid {
+  padding-inline: var(--space-4);
+}
+
+.heading {
+  margin-top: var(--space-6);
+}
+
+.lead {
+  margin-top: var(--space-5);
+}
+
+.form {
+  margin-top: var(--space-12);
+}
+
+.media {
+  margin-top: var(--space-12);
+  margin-bottom: calc(-1 * var(--space-16));
+  overflow: clip;
+}
+
+.illustration {
+  width: 100%;
+  max-width: var(--illustration-width);
+  height: auto;
+  margin-inline: auto;
+}
+
+@media (min-width: 834px) {
+  .hero {
+    padding-bottom: var(--space-14);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    padding-inline: var(--gutter);
+  }
+
+  /* Above the illustration, because the form can reach into its column. */
+  .content {
+    position: relative;
+    z-index: var(--z-content);
+    padding-block: var(--space-24);
+  }
+
+  /* Extends through the right padding so the artwork reaches the
+     container's edge before it is clipped. */
+  .media {
+    position: relative;
+    margin-block: 0;
+    margin-right: calc(-1 * var(--gutter));
+  }
+
+  .illustration {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: var(--illustration-width);
+    max-width: none;
+    height: var(--illustration-height);
+    margin: 0;
+    transform: translateY(-50%);
+  }
+}

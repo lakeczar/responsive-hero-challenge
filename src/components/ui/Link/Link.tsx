@@ -3,12 +3,12 @@ import type { ComponentPropsWithRef } from 'react'
 import { cx } from '../../../lib/cx'
 import styles from './Link.module.css'
 
-type LinkVariant = 'nav' | 'menu' | 'accent' | 'inline'
+type LinkVariant = 'nav' | 'menu' | 'surface' | 'inline'
 
 export type LinkProps = ComponentPropsWithRef<'a'> & {
   /**
    * `nav`: navigation link on the dark background. `menu`: full-width row in
-   * the mobile menu. `accent`: accent link on a white surface. `inline`:
+   * the mobile menu. `surface`: emphasised link on a white surface. `inline`:
    * emphasised link inside body copy.
    */
   variant?: LinkVariant
