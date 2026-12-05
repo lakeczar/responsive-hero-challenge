@@ -30,9 +30,11 @@ function buttonClassName(
 export type ButtonProps = ButtonStyleProps &
   ComponentPropsWithRef<'button'> & {
     /**
-     * Shows a spinner and ignores clicks. The button stays focusable (it is
-     * `aria-disabled`, not `disabled`) so keyboard and screen reader users do
-     * not lose their place while a request is in flight.
+     * Marks the button busy and ignores clicks while a request is in flight.
+     * The button stays focusable (it is `aria-disabled`, not `disabled`) so
+     * keyboard and screen reader users do not lose their place. The design
+     * has no loading state, so the only visual change is the dimmed
+     * disabled look.
      */
     isLoading?: boolean
   }
@@ -66,7 +68,6 @@ export function Button({
       onClick={handleClick}
       {...rest}
     >
-      {isLoading && <span className={styles.spinner} aria-hidden="true" />}
       {children}
     </button>
   )
