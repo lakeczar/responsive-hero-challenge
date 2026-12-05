@@ -24,6 +24,7 @@
   --color-black: #000000;
 
   --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
   --color-gray-300: #d1d5db;
   --color-gray-400: #9ca3af;
   --color-gray-500: #6b7280;
@@ -32,6 +33,7 @@
   --color-gray-800: #1f2937;
   --color-gray-900: #111827;
 
+  --color-indigo-300: #a5b4fc;
   --color-indigo-400: #818cf8;
   --color-indigo-500: #6366f1;
   --color-indigo-600: #4f46e5;
@@ -55,7 +57,10 @@
   --color-action-neutral: var(--color-gray-600);
   --color-action-neutral-hover: var(--color-gray-700);
 
-  --color-focus-ring: var(--color-indigo-400);
+  --color-danger: #fca5a5; /* red-300, readable on the dark background */
+
+  --color-focus-ring: var(--color-indigo-300);
+  --color-focus-ring-on-surface: var(--color-indigo-500);
 
   /* ---- Typography -------------------------------------------------------- */
   --font-family-sans:
@@ -110,8 +115,8 @@
 
   /* ---- Layout ------------------------------------------------------------ */
   --container-max-width: 80rem; /* 1280px */
-  --container-padding-inline: var(--space-4);
   --control-height: 3rem; /* 48px inputs and buttons */
+  --control-height-sm: 2.625rem; /* 42px nav button */
   --tap-target-min: 2.5rem; /* 40px icon buttons */
 
   /* ---- Motion ------------------------------------------------------------ */
@@ -123,10 +128,4 @@
   /* ---- Layering ---------------------------------------------------------- */
   --z-overlay: 40;
   --z-drawer: 50;
-}
-
-@media (min-width: 834px) {
-  :root {
-    --container-padding-inline: 2.4375rem; /* 39px */
-  }
 }

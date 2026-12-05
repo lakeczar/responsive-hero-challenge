@@ -40,6 +40,16 @@ npm run dev        # http://127.0.0.1:5317
 
 ```
 src/
+  components/ui/  base components, each with its CSS Module and tests
+    Button/       Button and ButtonLink (primary, strong, neutral; md, lg)
+    IconButton/   icon-only button with a required accessible label
+    TextInput/    labelled input; the label can be visually hidden
+    Link/         nav, menu, accent and inline link styles
+    Heading/      semantic level chosen separately from visual size
+    Text/         lead, body, small and overline text styles
+    Container/    max-width wrapper
+    Logo/, icons/ SVGs from the Figma export, coloured with currentColor
+  lib/cx.ts       class name helper
   styles/
     tokens.css    design tokens: colour, type, spacing, shape, motion, breakpoints
     global.css    reset and document-level defaults

@@ -1,0 +1,72 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border-radius: var(--radius-md);
+  color: var(--color-white);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-md);
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--easing-standard);
+}
+
+/* Sizes */
+.md {
+  min-height: var(--control-height-sm);
+  padding: 9px 17px;
+}
+
+.lg {
+  min-height: var(--control-height);
+  padding: var(--space-3) var(--space-4);
+  box-shadow: var(--shadow-sm);
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+/* Variants */
+.primary {
+  background-color: var(--color-action-primary);
+}
+
+.strong {
+  background-color: var(--color-action-strong);
+}
+
+.neutral {
+  background-color: var(--color-action-neutral);
+}
+
+/* Hover only where a pointer can hover, so touch devices do not get a
+   "stuck" hover colour after a tap. */
+@media (hover: hover) {
+  .primary:hover {
+    background-color: var(--color-action-primary-hover);
+  }
+
+  .strong:hover {
+    background-color: var(--color-action-strong-hover);
+  }
+
+  .neutral:hover {
+    background-color: var(--color-action-neutral-hover);
+  }
+}
+
+/* The strong variant sits on the white menu surface, where the default
+   light ring would not be visible. */
+.strong:focus-visible {
+  outline-color: var(--color-focus-ring-on-surface);
+}
+
+.button[aria-disabled='true'],
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}

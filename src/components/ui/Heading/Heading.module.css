@@ -1,0 +1,35 @@
+.heading {
+  color: var(--color-text-heading);
+  font-weight: var(--font-weight-extrabold);
+}
+
+/* Display: 36/40 on mobile, stepping up to 72/72 on desktop. */
+.display {
+  font-size: var(--font-size-display-sm);
+  line-height: var(--line-height-display-sm);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.accent {
+  display: block;
+  color: var(--color-text-accent);
+}
+
+@media (min-width: 834px) {
+  .display {
+    font-size: var(--font-size-display-md);
+    line-height: var(--line-height-display);
+  }
+}
+
+@media (min-width: 1080px) {
+  .display {
+    font-size: var(--font-size-display-lg);
+  }
+}
+
+@media (min-width: 1358px) {
+  .display {
+    font-size: var(--font-size-display-xl);
+  }
+}
