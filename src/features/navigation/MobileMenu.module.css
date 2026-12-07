@@ -22,7 +22,8 @@
 
   /* Closed state, which is also what the close animation ends on. */
   opacity: 0;
-  transform: translateY(calc(-1 * var(--menu-slide-distance)));
+  /* The spec's slide distance: the closed drawer sits fully above the screen. */
+  transform: translateY(-408px);
   transition:
     opacity var(--duration-menu-close) var(--easing-standard),
     transform var(--duration-menu-close) var(--easing-standard),
@@ -41,7 +42,7 @@
 @starting-style {
   .dialog[open] {
     opacity: 0;
-    transform: translateY(calc(-1 * var(--menu-slide-distance)));
+    transform: translateY(-408px);
   }
 }
 

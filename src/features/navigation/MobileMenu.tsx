@@ -8,8 +8,7 @@ import { Link } from '../../components/ui/Link/Link'
 import { Logo } from '../../components/ui/Logo/Logo'
 import { Text } from '../../components/ui/Text/Text'
 import styles from './MobileMenu.module.css'
-import type { NavLink } from './navLinks'
-import { LOGIN_HREF, TRIAL_HREF } from './navLinks'
+import { LOGIN_HREF, NAV_LINKS, TRIAL_HREF } from './navLinks'
 
 /** Must match the breakpoint where the nav bar shows its links inline. */
 const DESKTOP_NAV_QUERY = '(min-width: 834px)'
@@ -18,10 +17,9 @@ type MobileMenuProps = {
   open: boolean
   /** Called for every way of closing: close button, overlay, Escape, a link. */
   onClose: () => void
-  links: readonly NavLink[]
 }
 
-export function MobileMenu({ open, onClose, links }: MobileMenuProps) {
+export function MobileMenu({ open, onClose }: MobileMenuProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
 
   // `open` is the source of truth; the dialog element is synced to it.
@@ -82,7 +80,7 @@ export function MobileMenu({ open, onClose, links }: MobileMenuProps) {
 
         <nav aria-label="Mobile">
           <ul className={styles.links}>
-            {links.map((link) => (
+            {NAV_LINKS.map((link) => (
               <li key={link.href}>
                 <Link variant="menu" href={link.href} onClick={onClose}>
                   {link.label}

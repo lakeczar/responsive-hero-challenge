@@ -51,20 +51,6 @@ describe('SignupForm', () => {
     expect(await screen.findByText(/your free trial .* has started/i)).toBeInTheDocument()
   })
 
-  it('marks the button busy while the request is in flight', async () => {
-    const user = userEvent.setup()
-    renderWithApollo(<SignupForm />, [{ ...success, delay: 50 }])
-
-    await user.type(getEmailField(), 'ada@example.com')
-    await user.click(getSubmitButton())
-
-    expect(getSubmitButton()).toHaveAttribute('aria-busy', 'true')
-    expect(getSubmitButton()).toHaveAttribute('aria-disabled', 'true')
-
-    await screen.findByText(/has started/i)
-    expect(getSubmitButton()).not.toHaveAttribute('aria-busy')
-  })
-
   it('asks for an email when the field is empty and sends nothing', async () => {
     const user = userEvent.setup()
     renderWithApollo(<SignupForm />)
@@ -112,7 +98,7 @@ describe('SignupForm', () => {
     expect(screen.queryByText(/couldn’t start your trial/i)).not.toBeInTheDocument()
   })
 
-  it('locks the field while the request is in flight', async () => {
+  it('locks the field and marks the button busy while the request is in flight', async () => {
     const user = userEvent.setup()
     renderWithApollo(<SignupForm />, [{ ...success, delay: 300 }])
 
@@ -120,11 +106,14 @@ describe('SignupForm', () => {
     await user.click(getSubmitButton())
 
     expect(getEmailField()).toHaveAttribute('readonly')
+    expect(getSubmitButton()).toHaveAttribute('aria-busy', 'true')
+    expect(getSubmitButton()).toHaveAttribute('aria-disabled', 'true')
 
     await user.type(getEmailField(), 'x')
 
     expect(getEmailField()).toHaveValue('ada@example.com')
     expect(await screen.findByText(/ada@example.com has started/i)).toBeInTheDocument()
+    expect(getSubmitButton()).not.toHaveAttribute('aria-busy')
   })
 
   it('reports an error returned in the GraphQL response', async () => {

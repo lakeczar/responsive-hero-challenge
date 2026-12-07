@@ -89,17 +89,15 @@ a public mock API, through Apollo Client's `useMutation`.
 - GraphQLZero does not store anything: every successful call returns the user with
   id `11`.
 
-Set `VITE_GRAPHQL_URL` at build time to use another endpoint.
-
 ### Accessibility
 
 - Semantic landmarks: `header`, two labelled `nav`s, `main`, and a `section` named by
   its heading.
 - A visible `:focus-visible` ring on every interactive element, with a variant for
   light surfaces.
-- The email field has a real label, hidden visually. Validation errors are linked to
-  the field with `aria-describedby`, move focus back to it and are announced through a
-  live region, as is the success message.
+- The email field has a real label, hidden visually. A validation error is linked to
+  the field with `aria-describedby` and moves focus back to it, so it is read with the
+  field. Request errors and the confirmation are announced through a live region.
 - While the request is in flight the button is `aria-disabled` and `aria-busy` instead
   of `disabled`, so it keeps keyboard focus.
 - `prefers-reduced-motion` is respected, and hover styles apply only on devices that

@@ -50,7 +50,7 @@ export function Navbar() {
         </div>
       </Container>
 
-      <MobileMenu open={isMenuOpen} onClose={closeMenu} links={NAV_LINKS} />
+      <MobileMenu open={isMenuOpen} onClose={closeMenu} />
     </header>
   )
 }

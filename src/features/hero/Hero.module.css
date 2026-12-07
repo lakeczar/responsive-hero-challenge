@@ -44,7 +44,7 @@
 
 .illustration {
   width: 100%;
-  max-width: var(--illustration-width);
+  max-width: 625px;
   height: auto;
   margin-inline: auto;
 }
@@ -64,7 +64,7 @@
   /* Above the illustration, because the form can reach into its column. */
   .content {
     position: relative;
-    z-index: var(--z-content);
+    z-index: 1;
     padding-block: var(--space-24);
   }
 
@@ -80,9 +80,9 @@
     position: absolute;
     top: 50%;
     left: 0;
-    width: var(--illustration-width);
+    width: 625px;
     max-width: none;
-    height: var(--illustration-height);
+    height: 624px;
     margin: 0;
     transform: translateY(-50%);
   }
