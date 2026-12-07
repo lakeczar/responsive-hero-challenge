@@ -1,0 +1,36 @@
+.form {
+  width: 100%;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.help {
+  margin-top: var(--space-4);
+  color: var(--color-text-body);
+}
+
+@media (min-width: 834px) {
+  /* The form is 576px wide (425px input, 12px gap, 139px button). In the
+     narrower tablet column it may extend past the text by the button's
+     width, as it does in the tablet and laptop frames. */
+  .form {
+    width: min(var(--form-max-width), calc(100% + var(--submit-width)));
+  }
+
+  .fields {
+    flex-direction: row;
+  }
+
+  .input {
+    flex: 1 1 0;
+  }
+
+  .submit {
+    flex: none;
+    width: var(--submit-width);
+  }
+}

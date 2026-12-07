@@ -1,7 +1,13 @@
-/* Caps content at the design's maximum width and centres it, leaving
-   negative space on either side of wider viewports. */
+/* Fluid below the desktop breakpoint. From 1358px the content is capped at
+   1280px, centred, with 39px of padding on either side. */
 .container {
   width: 100%;
-  max-width: var(--container-max-width);
   margin-inline: auto;
+}
+
+@media (min-width: 1358px) {
+  .container {
+    max-width: calc(var(--container-max-width) + 2 * var(--container-padding-inline));
+    padding-inline: var(--container-padding-inline);
+  }
 }

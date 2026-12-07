@@ -31,5 +31,6 @@
 @media (min-width: 1358px) {
   .display {
     font-size: var(--font-size-display-xl);
+    letter-spacing: normal;
   }
 }
