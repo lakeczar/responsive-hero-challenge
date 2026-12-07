@@ -120,7 +120,7 @@ describe('mobile menu', () => {
     render(<Navbar />)
     await openMenu()
 
-    fireEvent.resize(window)
+    // What the browser does when the media query starts to match.
     notifyChange?.({ matches: true } as MediaQueryListEvent)
 
     expect(await screen.findByRole('button', { name: 'Open main menu' })).toHaveAttribute(

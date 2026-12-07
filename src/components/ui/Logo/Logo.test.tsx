@@ -4,16 +4,14 @@ import { describe, expect, it } from 'vitest'
 import { Logo } from './Logo'
 
 describe('Logo', () => {
-  it('is an image with a name when given a title', () => {
-    render(<Logo title="Workflow" />)
+  it('is decorative, so the link around it supplies the name', () => {
+    render(
+      <a href="/" aria-label="Home">
+        <Logo />
+      </a>,
+    )
 
-    expect(screen.getByRole('img', { name: 'Workflow' })).toBeInTheDocument()
-  })
-
-  it('is hidden from assistive technology when it has no title', () => {
-    const { container } = render(<Logo />)
-
+    expect(screen.getByRole('link', { name: 'Home' })).toBeInTheDocument()
     expect(screen.queryByRole('img')).not.toBeInTheDocument()
-    expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
   })
 })

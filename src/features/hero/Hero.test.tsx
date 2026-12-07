@@ -1,12 +1,14 @@
-import { render, screen } from '@testing-library/react'
+import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
+
+import { renderWithApollo } from '../../test/renderWithApollo'
 
 import { Hero } from './Hero'
 
 describe('Hero', () => {
   it('is a region named by its heading', () => {
-    render(<Hero />)
+    renderWithApollo(<Hero />)
 
     expect(
       screen.getByRole('region', { name: 'A better way to ship web apps' }),
@@ -17,7 +19,7 @@ describe('Hero', () => {
   })
 
   it('shows the callout link and the terms link', () => {
-    render(<Hero />)
+    renderWithApollo(<Hero />)
 
     expect(
       screen.getByRole('link', { name: /we’re hiring.*visit our careers page/i }),
@@ -26,7 +28,7 @@ describe('Hero', () => {
   })
 
   it('has a labelled email field and a submit button', async () => {
-    render(<Hero />)
+    renderWithApollo(<Hero />)
     const email = screen.getByRole('textbox', { name: 'Email address' })
 
     await userEvent.type(email, 'ada@example.com')
@@ -40,7 +42,7 @@ describe('Hero', () => {
   })
 
   it('keeps the decorative illustration out of the accessibility tree', () => {
-    render(<Hero />)
+    renderWithApollo(<Hero />)
 
     expect(screen.queryByRole('img')).not.toBeInTheDocument()
   })

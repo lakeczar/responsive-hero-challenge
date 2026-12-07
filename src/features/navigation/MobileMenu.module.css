@@ -88,7 +88,7 @@
 .logo {
   width: 35px;
   height: 32px;
-  color: var(--color-indigo-600);
+  color: var(--color-brand-on-surface);
 }
 
 /* Pulls the 40px button's icon into line with the content edge. */
@@ -110,7 +110,7 @@
 }
 
 .login {
-  color: var(--color-gray-500);
+  color: var(--color-text-muted);
   font-weight: var(--font-weight-medium);
   text-align: center;
 }

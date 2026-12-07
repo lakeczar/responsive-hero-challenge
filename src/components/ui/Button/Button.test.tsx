@@ -29,12 +29,13 @@ describe('Button', () => {
     )
     const button = screen.getByRole('button', { name: 'Save' })
 
+    await userEvent.tab()
     await userEvent.click(button)
 
     expect(onClick).not.toHaveBeenCalled()
+    expect(button).toHaveFocus()
     expect(button).toHaveAttribute('aria-busy', 'true')
     expect(button).toHaveAttribute('aria-disabled', 'true')
-    expect(button).not.toBeDisabled()
   })
 
   it('does not submit its form while loading', async () => {

@@ -9,7 +9,7 @@
 
 /* Navigation link on the dark page background. */
 .nav {
-  color: var(--color-white);
+  color: var(--color-text-link);
   font-weight: var(--font-weight-medium);
 }
 
@@ -23,14 +23,14 @@
 
 /* Emphasised link on a white surface. */
 .surface {
-  color: var(--color-gray-900);
+  color: var(--color-text-on-surface-strong);
   font-weight: var(--font-weight-medium);
 }
 
 /* Emphasised link inside body copy on the dark background. It inherits the
    size of the surrounding text. */
 .inline {
-  color: var(--color-white);
+  color: var(--color-text-link);
   font-size: inherit;
   font-weight: var(--font-weight-medium);
   line-height: inherit;
@@ -43,12 +43,12 @@
 
 @media (hover: hover) {
   .nav:hover {
-    color: var(--color-gray-300);
+    color: var(--color-text-link-hover);
   }
 
   .menu:hover {
-    background-color: var(--color-gray-50);
-    color: var(--color-gray-900);
+    background-color: var(--color-bg-surface-hover);
+    color: var(--color-text-on-surface-strong);
   }
 
   .surface:hover,
