@@ -11,14 +11,12 @@ export type HeadingProps = HTMLAttributes<HTMLHeadingElement> & {
    * of how large the heading looks.
    */
   level: HeadingLevel
-  /** Visual size. */
-  size?: 'display'
 }
 
-export function Heading({ level, size = 'display', className, ...rest }: HeadingProps) {
+export function Heading({ level, className, ...rest }: HeadingProps) {
   const Element = `h${level}` as const
 
-  return <Element className={cx(styles.heading, styles[size], className)} {...rest} />
+  return <Element className={cx(styles.heading, styles.display, className)} {...rest} />
 }
 
 /** Highlights part of a heading in the accent colour, on its own line. */

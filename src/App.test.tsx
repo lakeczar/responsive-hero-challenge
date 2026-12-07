@@ -14,4 +14,20 @@ describe('App', () => {
       screen.getByRole('heading', { level: 1, name: /a better way to ship web apps/i }),
     )
   })
+
+  it('points every "Start free trial" link at the signup email field', () => {
+    renderWithApollo(<App />)
+    const emailField = screen.getByRole('textbox', { name: 'Email address' })
+
+    // The mobile menu's link is inside a closed dialog, hence `hidden: true`.
+    const trialLinks = screen.getAllByRole('link', {
+      name: 'Start free trial',
+      hidden: true,
+    })
+
+    expect(trialLinks).toHaveLength(2)
+    for (const link of trialLinks) {
+      expect(link).toHaveAttribute('href', `#${emailField.id}`)
+    }
+  })
 })

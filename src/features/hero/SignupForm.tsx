@@ -6,6 +6,7 @@ import { Button } from '../../components/ui/Button/Button'
 import { Link } from '../../components/ui/Link/Link'
 import { Text } from '../../components/ui/Text/Text'
 import { TextInput } from '../../components/ui/TextInput/TextInput'
+import { SIGNUP_EMAIL_ID } from '../../lib/anchors'
 import { cx } from '../../lib/cx'
 import { validateEmail } from '../../lib/validateEmail'
 import { CREATE_USER, toCreateUserInput } from './createUser'
@@ -24,7 +25,6 @@ export function SignupForm({ className }: SignupFormProps) {
   const inputRef = useRef<HTMLInputElement>(null)
   const messageId = useId()
 
-  const errorMessage = validationError ?? (error ? REQUEST_FAILED_MESSAGE : null)
   const successMessage = data
     ? `Thanks! Your free trial for ${data.createUser.email} has started.`
     : null
@@ -42,10 +42,10 @@ export function SignupForm({ className }: SignupFormProps) {
     if (loading) return
 
     const trimmedEmail = email.trim()
-    const problem = validateEmail(trimmedEmail)
-    if (problem) {
+    const invalidReason = validateEmail(trimmedEmail)
+    if (invalidReason) {
       reset()
-      setValidationError(problem)
+      setValidationError(invalidReason)
       inputRef.current?.focus()
       return
     }
@@ -63,6 +63,7 @@ export function SignupForm({ className }: SignupFormProps) {
       <div className={styles.fields}>
         <TextInput
           ref={inputRef}
+          id={SIGNUP_EMAIL_ID}
           className={styles.input}
           label="Email address"
           hideLabel
@@ -73,6 +74,8 @@ export function SignupForm({ className }: SignupFormProps) {
           required
           value={email}
           onChange={handleChange}
+          // The confirmation names the submitted address, so it must not change mid-request.
+          readOnly={loading}
           invalid={validationError !== null}
           aria-describedby={validationError ? messageId : undefined}
         />
@@ -81,15 +84,18 @@ export function SignupForm({ className }: SignupFormProps) {
         </Button>
       </div>
 
+      {/* Read with the field, which takes focus, so it needs no live region. */}
+      {validationError && (
+        <Text variant="small" id={messageId} className={cx(styles.message, styles.error)}>
+          {validationError}
+        </Text>
+      )}
+
       {/* Always in the DOM so screen readers announce text that appears in it. */}
       <div role="status">
-        {errorMessage && (
-          <Text
-            variant="small"
-            id={messageId}
-            className={cx(styles.message, styles.error)}
-          >
-            {errorMessage}
+        {error && (
+          <Text variant="small" className={cx(styles.message, styles.error)}>
+            {REQUEST_FAILED_MESSAGE}
           </Text>
         )}
         {successMessage && (

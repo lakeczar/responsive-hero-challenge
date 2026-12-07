@@ -19,7 +19,7 @@
   border: 0;
   border-radius: var(--radius-md);
   background-color: var(--color-bg-surface);
-  color: var(--color-gray-900);
+  color: var(--color-text-on-surface-strong);
   font-size: var(--font-size-md);
   line-height: var(--line-height-md);
   appearance: none;

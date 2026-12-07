@@ -63,10 +63,10 @@ export function Button({
     <button
       type={type}
       className={buttonClassName({ variant, size, fullWidth }, className)}
+      {...rest}
       aria-disabled={isLoading || undefined}
       aria-busy={isLoading || undefined}
       onClick={handleClick}
-      {...rest}
     >
       {children}
     </button>

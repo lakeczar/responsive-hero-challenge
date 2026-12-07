@@ -1,23 +1,19 @@
 import type { SVGProps } from 'react'
 
-type LogoProps = Omit<SVGProps<SVGSVGElement>, 'children' | 'viewBox'> & {
-  /** Accessible name. Omit when the logo sits inside a link that is already labelled. */
-  title?: string
-}
+type LogoProps = Omit<SVGProps<SVGSVGElement>, 'children' | 'viewBox'>
 
 /**
  * Brand mark, taken from the Figma export. The artwork fills with
- * `currentColor`, so the parent sets the colour; size comes from CSS.
+ * `currentColor`, so the parent sets the colour; size comes from CSS. It is
+ * decorative: give the link or region around it the accessible name.
  */
-export function Logo({ title, ...props }: LogoProps) {
+export function Logo(props: LogoProps) {
   return (
     <svg
       viewBox="0 0 43.75 40"
       fill="currentColor"
       xmlns="http://www.w3.org/2000/svg"
-      role={title ? 'img' : undefined}
-      aria-label={title}
-      aria-hidden={title ? undefined : true}
+      aria-hidden
       focusable="false"
       {...props}
     >

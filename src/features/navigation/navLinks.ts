@@ -1,3 +1,5 @@
+import { SIGNUP_EMAIL_ID } from '../../lib/anchors'
+
 export type NavLink = {
   label: string
   href: string
@@ -12,4 +14,5 @@ export const NAV_LINKS: readonly NavLink[] = [
 ]
 
 export const LOGIN_HREF = '#login'
-export const TRIAL_HREF = '#start-free-trial'
+/** Takes the visitor to the signup form in the hero. */
+export const TRIAL_HREF = `#${SIGNUP_EMAIL_ID}`

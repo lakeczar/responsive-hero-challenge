@@ -78,6 +78,8 @@ Submitting the form calls `createUser` on [GraphQLZero](https://graphqlzero.alma
 a public mock API, through Apollo Client's `useMutation`.
 
 - The call goes straight from the browser to the API, so the app stays a static site.
+- The two other "Start free trial" buttons, in the nav bar and the mobile menu, link to
+  the email field and focus it, so every call to action leads to the same form.
 - The mutation is a `TypedDocumentNode`, so variables and the result are type-checked.
 - The form asks only for an email, as designed, but the API also requires `name` and
   `username`. Both are derived from the part of the email before the `@`
@@ -114,7 +116,7 @@ pending, validation, network-error and GraphQL-error paths without touching the 
 The design shows only the resting state, so these are my own, styled with the existing
 tokens:
 
-- Hover and focus states for buttons, links and the input.
+- Hover states for buttons and links, and focus states for every control.
 - One line of feedback under the form: a validation or request error, or a confirmation
   after a successful signup.
 - A dimmed, busy submit button while the request is in flight. The design has no

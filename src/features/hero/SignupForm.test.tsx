@@ -72,7 +72,6 @@ describe('SignupForm', () => {
     await user.click(getSubmitButton())
 
     const field = getEmailField()
-    expect(screen.getByRole('status')).toHaveTextContent('Enter your email address.')
     expect(field).toBeInvalid()
     expect(field).toHaveAccessibleDescription('Enter your email address.')
     expect(field).toHaveFocus()
@@ -85,23 +84,47 @@ describe('SignupForm', () => {
     await user.type(getEmailField(), 'ada@example')
     await user.click(getSubmitButton())
 
-    expect(screen.getByRole('status')).toHaveTextContent('Enter a valid email address')
+    expect(getEmailField()).toHaveAccessibleDescription(/enter a valid email address/i)
 
     await user.type(getEmailField(), '.com')
 
-    expect(screen.getByRole('status')).toBeEmptyDOMElement()
+    expect(getEmailField()).toHaveAccessibleDescription('')
     expect(getEmailField()).toBeValid()
   })
 
-  it('reports a network failure and keeps the email for a retry', async () => {
+  it('reports a network failure, keeps the email and succeeds on a retry', async () => {
     const user = userEvent.setup()
-    renderWithApollo(<SignupForm />, [{ request, error: new Error('Failed to fetch') }])
+    renderWithApollo(<SignupForm />, [
+      { request, error: new Error('Failed to fetch') },
+      success,
+    ])
 
     await user.type(getEmailField(), 'ada@example.com')
     await user.click(getSubmitButton())
 
     expect(await screen.findByText(/couldn’t start your trial/i)).toBeInTheDocument()
+    expect(screen.getByRole('status')).toHaveTextContent(/couldn’t start your trial/i)
     expect(getEmailField()).toHaveValue('ada@example.com')
+
+    await user.click(getSubmitButton())
+
+    expect(await screen.findByText(/has started/i)).toBeInTheDocument()
+    expect(screen.queryByText(/couldn’t start your trial/i)).not.toBeInTheDocument()
+  })
+
+  it('locks the field while the request is in flight', async () => {
+    const user = userEvent.setup()
+    renderWithApollo(<SignupForm />, [{ ...success, delay: 300 }])
+
+    await user.type(getEmailField(), 'ada@example.com')
+    await user.click(getSubmitButton())
+
+    expect(getEmailField()).toHaveAttribute('readonly')
+
+    await user.type(getEmailField(), 'x')
+
+    expect(getEmailField()).toHaveValue('ada@example.com')
+    expect(await screen.findByText(/ada@example.com has started/i)).toBeInTheDocument()
   })
 
   it('reports an error returned in the GraphQL response', async () => {

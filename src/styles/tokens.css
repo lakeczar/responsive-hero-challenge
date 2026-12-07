@@ -3,7 +3,7 @@
  *
  * Tier 1 (primitives) mirrors the palette and scales in the design spec.
  * Tier 2 (semantic) names what a value is for. Components consume tier 2
- * wherever a role exists, so a re-theme changes this file only.
+ * only, so a re-theme changes this file only.
  *
  * Breakpoints (custom properties cannot be used inside @media, so the values
  * are repeated literally in component styles; this table is the reference):
@@ -23,7 +23,6 @@
   --color-white: #ffffff;
   --color-black: #000000;
 
-  --color-gray-50: #f9fafb;
   --color-gray-100: #f3f4f6;
   --color-gray-300: #d1d5db;
   --color-gray-400: #9ca3af;
@@ -33,6 +32,7 @@
   --color-gray-800: #1f2937;
   --color-gray-900: #111827;
 
+  --color-red-300: #fca5a5;
   --color-indigo-300: #a5b4fc;
   --color-indigo-400: #818cf8;
   --color-indigo-500: #6366f1;
@@ -43,12 +43,23 @@
   --color-bg-page: var(--color-gray-900);
   --color-bg-surface: var(--color-white);
   --color-bg-overlay: rgb(107 114 128 / 0.75); /* gray-500 at 75% */
+  --color-bg-callout: var(--color-black);
+  --color-bg-hover: var(--color-gray-800); /* on the page background */
+  --color-bg-surface-hover: var(--color-gray-100);
+  --color-brand: var(--color-indigo-500);
+  --color-brand-on-surface: var(--color-indigo-600);
 
   --color-text-heading: var(--color-white);
   --color-text-accent: var(--color-indigo-400);
   --color-text-body: var(--color-gray-300);
   --color-text-placeholder: var(--color-gray-500);
   --color-text-on-surface: var(--color-gray-700);
+  --color-text-on-surface-strong: var(--color-gray-900);
+  --color-text-on-action: var(--color-white);
+  --color-text-link: var(--color-white);
+  --color-text-link-hover: var(--color-gray-300);
+  --color-text-muted: var(--color-gray-500);
+  --color-icon: var(--color-gray-400);
 
   --color-action-primary: var(--color-indigo-500);
   --color-action-primary-hover: var(--color-indigo-600);
@@ -57,9 +68,10 @@
   --color-action-neutral: var(--color-gray-600);
   --color-action-neutral-hover: var(--color-gray-700);
 
-  --color-danger: #fca5a5; /* red-300, readable on the dark background */
+  --color-danger: var(--color-red-300); /* readable on the dark background */
 
   --color-focus-ring: var(--color-indigo-300);
+  --color-focus-ring-inset: var(--color-white); /* inside a dark control */
   --color-focus-ring-on-surface: var(--color-indigo-500);
 
   /* ---- Typography -------------------------------------------------------- */
