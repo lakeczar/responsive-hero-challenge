@@ -1,10 +1,7 @@
+/* Display heading: 36/40 on mobile, stepping up to 72/72 on desktop. */
 .heading {
   color: var(--color-text-heading);
   font-weight: var(--font-weight-extrabold);
-}
-
-/* Display: 36/40 on mobile, stepping up to 72/72 on desktop. */
-.display {
   font-size: var(--font-size-display-sm);
   line-height: var(--line-height-display-sm);
   letter-spacing: var(--letter-spacing-tight);
@@ -16,20 +13,20 @@
 }
 
 @media (min-width: 834px) {
-  .display {
+  .heading {
     font-size: var(--font-size-display-md);
     line-height: var(--line-height-display);
   }
 }
 
 @media (min-width: 1080px) {
-  .display {
+  .heading {
     font-size: var(--font-size-display-lg);
   }
 }
 
 @media (min-width: 1358px) {
-  .display {
+  .heading {
     font-size: var(--font-size-display-xl);
     letter-spacing: normal;
   }

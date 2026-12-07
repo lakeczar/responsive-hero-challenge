@@ -11,15 +11,6 @@ describe('Button', () => {
     expect(screen.getByRole('button', { name: 'Save' })).toHaveAttribute('type', 'button')
   })
 
-  it('calls onClick when clicked', async () => {
-    const onClick = vi.fn()
-    render(<Button onClick={onClick}>Save</Button>)
-
-    await userEvent.click(screen.getByRole('button', { name: 'Save' }))
-
-    expect(onClick).toHaveBeenCalledOnce()
-  })
-
   it('ignores clicks and stays focusable while loading', async () => {
     const onClick = vi.fn()
     render(

@@ -9,7 +9,7 @@ export type TextProps = HTMLAttributes<HTMLElement> & {
   /** Visual style. It does not change the element; use `as` for that. */
   variant?: TextVariant
   /** The element to render. Defaults to a paragraph. */
-  as?: 'p' | 'span' | 'div'
+  as?: 'p' | 'span'
 }
 
 /** Body typography. Colour is inherited so the parent decides it. */

@@ -16,7 +16,7 @@ export type HeadingProps = HTMLAttributes<HTMLHeadingElement> & {
 export function Heading({ level, className, ...rest }: HeadingProps) {
   const Element = `h${level}` as const
 
-  return <Element className={cx(styles.heading, styles.display, className)} {...rest} />
+  return <Element className={cx(styles.heading, className)} {...rest} />
 }
 
 /** Highlights part of a heading in the accent colour, on its own line. */

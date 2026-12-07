@@ -5,10 +5,9 @@
  * Tier 2 (semantic) names what a value is for. Components consume tier 2
  * only, so a re-theme changes this file only.
  *
- * Breakpoints (custom properties cannot be used inside @media, so the values
- * are repeated literally in component styles; this table is the reference):
- *
- * The values are the spec sheet's breakpoints, used as min-widths.
+ * Breakpoints are the spec sheet's frame widths, used as min-widths. Custom
+ * properties cannot be used inside @media, so component styles repeat the
+ * numbers literally and this table is the reference:
  *
  *   name     min-width        design frame   layout
  *   -------  ---------------  -------------  --------------------------------
@@ -134,11 +133,6 @@
   --container-max-width: 1280px;
   --container-padding-inline: 39px; /* applies from the desktop breakpoint */
   --gutter: var(--space-8); /* 32px between and beside the hero columns */
-  --illustration-width: 625px;
-  --illustration-height: 624px;
-  --form-max-width: 576px;
-  --submit-width: 139px;
-  --menu-slide-distance: 408px;
   --control-height: 3rem; /* 48px inputs and buttons */
   --control-height-sm: 2.625rem; /* 42px nav button */
   --tap-target-min: 2.5rem; /* 40px icon buttons */
@@ -148,7 +142,4 @@
   --duration-menu-close: 300ms;
   --duration-fast: 150ms;
   --easing-standard: ease-in-out;
-
-  /* ---- Layering ---------------------------------------------------------- */
-  --z-content: 1;
 }
